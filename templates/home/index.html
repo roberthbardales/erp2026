@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio | Desarrollo Web{% endblock %}
+
+{% block content %}
+<section class="hero-card mb-4 rounded-2xl p-4 text-white shadow-lg lg:p-10">
+    <div class="flex flex-col items-center gap-4 lg:flex-row">
+        <div class="w-full lg:w-7/12">
+            <span class="mb-3 inline-block rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-900">Desarrollo de sistemas web</span>
+            <h1 class="mb-3 text-4xl font-extrabold leading-tight lg:text-5xl">Creamos sistemas web modernos con Django, Python y PostgreSQL.</h1>
+            <p class="mb-4 text-lg text-white/90">
+                Construimos soluciones simples y funcionales para tu negocio, con despliegue en Linux, DigitalOcean y Docker.
+            </p>
+            <div class="flex flex-col gap-3 sm:flex-row">
+                <a class="inline-block rounded-lg bg-white px-6 py-3 text-center text-base font-semibold text-slate-900 shadow hover:bg-slate-100" href="{% url 'app_users:login' %}">Ver proyecto</a>
+                <a class="inline-block rounded-lg border-2 border-white px-6 py-3 text-center text-base font-semibold text-white hover:bg-white hover:text-slate-900" href="{% url 'app_users:login' %}">Ingresar al panel</a>
+            </div>
+        </div>
+        <div class="w-full lg:w-5/12">
+            <div class="rounded-2xl bg-white p-4 text-slate-900 shadow-sm">
+                <h2 class="mb-3 text-lg font-semibold">Tecnologías destacadas</h2>
+                <ul class="list-none space-y-2">
+                    <li class="flex items-start gap-2">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"></span>
+                        Django y Python para aplicaciones robustas
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"></span>
+                        PostgreSQL para gestión de datos
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"></span>
+                        Linux, DigitalOcean y Docker para despliegue
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600"></span>
+                        PHP y WordPress para sitios y contenidos
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Reserva{% endblock %}
+
+{% block content %}
+<div class="flex justify-center">
+    <div class="w-full max-w-2xl">
+        <div class="rounded-2xl bg-white p-6 shadow-sm">
+            <h1 class="mb-4 text-xl font-bold">Tu perfil</h1>
+            <div class="space-y-2 text-slate-700">
+                <p class="mb-0"><span class="font-semibold text-slate-900">Nombre:</span> {{ user.first_name }} {{ user.last_name }}</p>
+                <p class="mb-0"><span class="font-semibold text-slate-900">Email:</span> {{ user.email }}</p>
+                <p class="mb-0"><span class="font-semibold text-slate-900">Celular:</span> {{ user.phone|default:"Sin registrar" }}</p>
+                <p class="mb-0"><span class="font-semibold text-slate-900">Ocupación:</span> {{ user.get_occupation_display|default:"Sin registrar" }}</p>
+                <p class="mb-0"><span class="font-semibold text-slate-900">Género:</span> {{ user.get_gender_display|default:"Sin registrar" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
