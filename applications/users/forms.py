@@ -112,9 +112,13 @@ class UpdatePasswordForm(forms.Form):
         widget=forms.PasswordInput(attrs={'class': INPUT_CLASS})
     )
 
-    def clean_password3(self):
-        password2 = self.cleaned_data.get('password2')
-        password3 = self.cleaned_data.get('password3')
+    def clean(self):
+        cleaned = super().clean()
+        password1 = cleaned.get('password1')
+        password2 = cleaned.get('password2')
+        password3 = cleaned.get('password3')
         if password2 and password3 and password2 != password3:
-            raise forms.ValidationError('Las contraseñas no coinciden.')
-        return password3
+            self.add_error('password3', 'Las contraseñas no coinciden.')
+        if password2 and password1 and password2 == password1:
+            self.add_error('password2', 'La nueva contraseña debe ser diferente a la actual.')
+        return cleaned

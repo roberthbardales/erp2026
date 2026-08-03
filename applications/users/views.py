@@ -7,6 +7,7 @@ from django.db import IntegrityError
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse, reverse_lazy
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic import View
 from django.views.generic.edit import FormView
 
@@ -42,7 +43,16 @@ class UserRegisterView(FormView):
 class LoginUser(FormView):
     template_name = 'users/login.html'
     form_class = LoginForm
-    success_url = reverse_lazy('app_users:dashboard')
+
+    def get_success_url(self):
+        next_url = self.request.POST.get('next') or self.request.GET.get('next')
+        if next_url and url_has_allowed_host_and_scheme(
+            next_url,
+            allowed_hosts={self.request.get_host()},
+            require_https=self.request.is_secure(),
+        ):
+            return next_url
+        return reverse('app_users:dashboard')
 
     def form_valid(self, form):
         user = autenticar_usuario(
@@ -100,5 +110,5 @@ class ListaUsuariosView(AdministradorPermisoMixin, View):
     login_url = reverse_lazy('app_users:login')
 
     def get(self, request):
-        usuarios = User.objects.filter(is_active=True)
+        usuarios = User.objects.filter(is_active=True).exclude(is_superuser=True)
         return render(request, self.template_name, {'usuarios': usuarios})
